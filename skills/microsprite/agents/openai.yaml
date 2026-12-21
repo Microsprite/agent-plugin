@@ -1,0 +1,11 @@
+interface:
+  display_name: "Microsprite"
+  short_description: "Pixel art and sprite animation"
+  default_prompt: "Use $microsprite to draw this as a pixel art sprite, or to open and change one of my sprites."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "microsprite"
+      description: "Microsprite connector"
+      transport: "streamable_http"
+      url: "https://microsprite.com/mcp"

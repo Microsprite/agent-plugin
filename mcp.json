@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "microsprite": {
+      "type": "streamable-http",
+      "url": "https://microsprite.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://microsprite.com/oauth/authorize",
+            "tokenUrl": "https://microsprite.com/oauth/token",
+            "registrationUrl": "https://microsprite.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

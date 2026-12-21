@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "microsprite": {
+      "type": "http",
+      "url": "https://microsprite.com/mcp"
+    }
+  }
+}

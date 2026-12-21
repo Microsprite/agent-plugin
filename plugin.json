@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "microsprite",
+  "version": "1.0.0",
+  "description": "Draw, animate and save pixel art sprites from any agent. Open them in the Microsprite editor, export a GIF or sprite sheet, and share a link.",
+  "author": {
+    "name": "Microsprite",
+    "email": "support@microsprite.com",
+    "url": "https://microsprite.com"
+  },
+  "homepage": "https://microsprite.com",
+  "repository": "https://github.com/Microsprite/agent-plugin",
+  "license": "MIT",
+  "keywords": ["microsprite", "pixel-art", "sprites", "sprite-animation", "gif", "sprite-sheet", "game-assets", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Microsprite",
+        "shortDescription": "Pixel art and sprite animation",
+        "longDescription": "Ask ChatGPT to draw pixel art and Microsprite saves it to your account as a sprite you can open in the editor and keep drawing. Animate it frame by frame, export a GIF or a PNG sprite sheet, and share a link or embed it on your site.\n\nTry asking:\n- \"Draw a 16×16 gold coin that spins.\"\n- \"Make a 32×32 slime that bounces, four frames.\"\n- \"Show me the sprites in my Microsprite account.\"\n- \"Give my knight sprite a red cape.\"\n- \"Share my coin sprite and give me the embed code.\"\n\nUse it for game sprites, animated icons and emoji, avatars, and small pixel scenes.\n\nWhat you get:\n- Canvases of 16, 32, 48 or 64 pixels, or 128 with a sprite pack\n- Animation up to 64 frames, from 1 to 24 fps\n- Every sprite opens in the Microsprite editor in your browser\n- GIF and PNG sprite sheet export, share links and embeds\n- A public profile for the sprites you choose to share\n- Private by default: nothing is shared until you ask\n\nSign in with your Microsprite account, or create one when you connect.",
+        "developerName": "Microsprite",
+        "category": "Design",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://microsprite.com",
+        "privacyPolicyURL": "https://microsprite.com/privacy",
+        "termsOfServiceURL": "https://microsprite.com/terms",
+        "supportURL": "https://microsprite.com/docs",
+        "defaultPrompt": [
+          "Draw a 16×16 gold coin that spins",
+          "Make a 32×32 slime that bounces",
+          "Show me the sprites in my Microsprite account"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

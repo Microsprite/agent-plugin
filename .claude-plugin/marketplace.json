@@ -1,0 +1,19 @@
+{
+  "name": "microsprite",
+  "owner": {
+    "name": "Microsprite",
+    "email": "support@microsprite.com"
+  },
+  "metadata": {
+    "description": "Microsprite for Claude: draw, animate and save pixel art sprites from any chat."
+  },
+  "plugins": [
+    {
+      "name": "microsprite",
+      "source": "./",
+      "description": "Draw and animate pixel art sprites with Claude, saved to your Microsprite account to open in the editor, export and share.",
+      "category": "design",
+      "homepage": "https://microsprite.com"
+    }
+  ]
+}

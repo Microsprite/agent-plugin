@@ -25,7 +25,8 @@ This repo is the Microsprite agent plugin: one skill plus an MCP config pointing
 - Keep `SKILL.md` under 300 lines and app-neutral. Keep `skills/microsprite/SKILL.md` in step with the copy in Microsprite/cursor-plugin (only the "No Microsprite tools?" line differs).
 - Bump `version` in `plugin.json`, `.claude-plugin/plugin.json` and `metadata.version` in `SKILL.md` together. CI checks they match.
 - Run `claude plugin validate .` before submitting to Claude.
-- OpenAI review needs test cases (5 positive, 3 negative), a demo video and release notes under `extensions.com.openai.review` and `.publication` in `plugin.json`, plus a reviewer account that signs in without an emailed code.
+- OpenAI reads the review test cases (exactly 5 positive, 3 negative), the demo video (`review.demo_recording_url`) and the release notes from `plugin.json`. The reviewer account must already hold a 16×16 sprite called **Gold coin**, as the test cases expect, and must sign in without an emailed code or MFA.
+- Reviewer credentials never go in the ZIP; enter them in the OpenAI dashboard's review form.
 - Commits are authored only by the maintainer (no AI co-author trailers). This is a public repo.
 
 ## MCP Registry

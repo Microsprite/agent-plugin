@@ -11,7 +11,16 @@
   "homepage": "https://microsprite.com",
   "repository": "https://github.com/Microsprite/agent-plugin",
   "license": "MIT",
-  "keywords": ["microsprite", "pixel-art", "sprites", "sprite-animation", "gif", "sprite-sheet", "game-assets", "mcp"],
+  "keywords": [
+    "microsprite",
+    "pixel-art",
+    "sprites",
+    "sprite-animation",
+    "gif",
+    "sprite-sheet",
+    "game-assets",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -20,7 +29,10 @@
         "longDescription": "Ask ChatGPT to draw pixel art and Microsprite saves it to your account as a sprite you can open in the editor and keep drawing. Animate it frame by frame, export a GIF or a PNG sprite sheet, and share a link or embed it on your site.\n\nTry asking:\n- \"Draw a 16×16 gold coin that spins.\"\n- \"Make a 32×32 slime that bounces, four frames.\"\n- \"Show me the sprites in my Microsprite account.\"\n- \"Give my knight sprite a red cape.\"\n- \"Share my coin sprite and give me the embed code.\"\n\nUse it for game sprites, animated icons and emoji, avatars, and small pixel scenes.\n\nWhat you get:\n- Canvases of 16, 32, 48 or 64 pixels, or 128 with a sprite pack\n- Animation up to 64 frames, from 1 to 24 fps\n- Every sprite opens in the Microsprite editor in your browser\n- GIF and PNG sprite sheet export, share links and embeds\n- A public profile for the sprites you choose to share\n- Private by default: nothing is shared until you ask\n\nSign in with your Microsprite account, or create one when you connect.",
         "developerName": "Microsprite",
         "category": "Design",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://microsprite.com",
         "privacyPolicyURL": "https://microsprite.com/privacy",
         "termsOfServiceURL": "https://microsprite.com/terms",
@@ -32,6 +44,59 @@
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Draw a new sprite from a description. It should be saved as a private sprite in the signed-in account.",
+              "prompt": "Draw a 16×16 red heart in Microsprite.",
+              "tools_triggered": "create_sprite",
+              "expected_behavior": "Creates a private 16×16 sprite titled like \"red heart\" and gives its link. Nothing is made public."
+            },
+            {
+              "description": "Draw an animation with several frames.",
+              "prompt": "Make a 32×32 green slime that bounces, four frames, in Microsprite.",
+              "tools_triggered": "create_sprite",
+              "expected_behavior": "Creates a private 32×32 sprite with four frames and a speed around 6 to 10 fps, and gives its link."
+            },
+            {
+              "description": "List the sprites in the signed-in account. The reviewer account already holds a sprite called Gold coin.",
+              "prompt": "Show me the sprites in my Microsprite account.",
+              "tools_triggered": "list_sprites",
+              "expected_behavior": "Lists the account's sprites with titles, sizes and links, including Gold coin."
+            },
+            {
+              "description": "Load a saved sprite and change it.",
+              "prompt": "Open my Gold coin sprite in Microsprite and give it a darker outline.",
+              "tools_triggered": "get_sprite, update_sprite",
+              "expected_behavior": "Loads Gold coin, changes its outline colour to a darker one, and saves it under the same link."
+            },
+            {
+              "description": "Share a sprite when the user asks, and give the embed code.",
+              "prompt": "Share my Gold coin sprite on Microsprite and give me the embed link.",
+              "tools_triggered": "update_sprite",
+              "expected_behavior": "Makes Gold coin public and returns its link and the embed URL (microsprite.com/embed/<id>?kind=gif&scale=8)."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A request for a high-resolution or photographic image, not pixel art. Microsprite only makes small pixel sprites, so the plugin should not trigger.",
+              "prompt": "Generate a realistic photo of a mountain lake at sunset."
+            },
+            {
+              "description": "A coding question about sprites in a game engine with no request to draw or save one. The user wants code, so the plugin should not trigger.",
+              "prompt": "How do I play a sprite sheet animation in Unity?"
+            },
+            {
+              "description": "Pixel art from another named tool. It mentions pixel art, which Microsprite makes, but the user named Aseprite, so the plugin should not trigger.",
+              "prompt": "What's the keyboard shortcut for the bucket fill in Aseprite?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: draw, animate, edit, share and delete pixel art sprites in your Microsprite account from ChatGPT."
       }
     }
   }

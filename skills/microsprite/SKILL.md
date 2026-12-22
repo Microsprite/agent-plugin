@@ -13,7 +13,7 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 ## Before you start
 
-- **No Microsprite tools?** The connector isn't connected or signed in. Ask the user to connect Microsprite in their app's connector settings and sign in with Google or email. Setup for each app: https://microsprite.com/docs#agents
+- **No Microsprite tools?** The connector isn't connected or signed in. Ask the user to connect Microsprite in their app's connector settings and sign in with Google or email. Setup for each app: https://microsprite.com/docs/agents
 - **Drawing? Just draw.** When the user asks for a sprite, call `create_sprite` right away. Don't list their sprites first.
 - **Look things up only when asked.** `list_sprites` for their sprites, `get_sprite` to load one, `get_account` for how many they've saved and their limits.
 

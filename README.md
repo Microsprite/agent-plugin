@@ -27,7 +27,7 @@ claude.ai and the Claude desktop app: Customize → Plugins → Add marketplace,
 
 ## Other agents
 
-Agent Plugins hosts (ChatGPT, Codex and others) read `plugin.json` and `mcp.json`. Claude (claude.ai, Cowork, Claude Code) reads `.claude-plugin/plugin.json` and `.mcp.json`. Using Cursor? See [Microsprite/cursor-plugin](https://github.com/Microsprite/cursor-plugin).
+Agent Plugins hosts (ChatGPT, Codex and others) read `plugin.json` and `mcp.json`. Claude (claude.ai, Cowork, Claude Code) reads the plugin in `claude/`, listed by `.claude-plugin/marketplace.json`. Using Cursor? See [Microsprite/cursor-plugin](https://github.com/Microsprite/cursor-plugin).
 
 Any other agent or app that speaks MCP can connect straight to `https://microsprite.com/mcp` and sign in with OAuth. Setup for each one: https://microsprite.com/docs/agents/connect
 

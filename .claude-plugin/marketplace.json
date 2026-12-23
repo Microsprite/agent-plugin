@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "microsprite",
-      "source": "./",
+      "source": "./claude",
       "description": "Draw and animate pixel art sprites with Claude, saved to your Microsprite account to open in the editor, export and share.",
       "category": "design",
       "homepage": "https://microsprite.com"

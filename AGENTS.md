@@ -36,5 +36,5 @@ This repo is the Microsprite agent plugin: one skill plus an MCP config pointing
 ## Package for submission
 
 ```
-git archive --format=zip -o ../microsprite-plugin.zip HEAD -- . ':!.github' ':!.claude-plugin' ':!.mcp.json' ':!AGENTS.md' ':!LICENSE' ':!README.md' ':!.gitignore' ':!server.json'
+git archive --format=zip -o ../microsprite-plugin.zip HEAD -- . ':!.github' ':!.claude-plugin' ':!.mcp.json' ':!AGENTS.md' ':!LICENSE' ':!README.md' ':!.gitignore' ':!server.json' ':!glama.json'
 ```

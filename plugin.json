@@ -36,7 +36,7 @@
         "websiteURL": "https://microsprite.com",
         "privacyPolicyURL": "https://microsprite.com/privacy",
         "termsOfServiceURL": "https://microsprite.com/terms",
-        "supportURL": "https://microsprite.com/docs",
+        "supportURL": "https://microsprite.com/contact",
         "defaultPrompt": [
           "Draw a 16×16 gold coin that spins",
           "Make a 32×32 slime that bounces",
@@ -96,7 +96,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release: draw, animate, edit, share and delete pixel art sprites in your Microsprite account from ChatGPT."
+        "release_notes": "Draw on wide and tall canvases as well as square ones, with each side 16, 32, 48 or 64 pixels, or 128 with a sprite pack. Draw a sprite in layers, and change, add or hide one layer while the others stay as they are."
       }
     }
   }

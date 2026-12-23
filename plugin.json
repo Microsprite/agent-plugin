@@ -93,7 +93,8 @@
               "prompt": "What's the keyboard shortcut for the bucket fill in Aseprite?"
             }
           ]
-        }
+        },
+        "demo_recording_url": "https://microsprite.com/video/chatgpt-demo.mp4"
       },
       "publication": {
         "release_notes": "Draw on wide and tall canvases as well as square ones, with each side 16, 32, 48 or 64 pixels, or 128 with a sprite pack. Draw a sprite in layers, and change, add or hide one layer while the others stay as they are."

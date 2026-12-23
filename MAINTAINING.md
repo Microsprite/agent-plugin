@@ -1,6 +1,6 @@
-# AGENTS.md
+# Maintaining
 
-This repo is the Microsprite agent plugin: one skill plus an MCP config pointing at `https://microsprite.com/mcp`, with a manifest for each app. The MCP server lives in the main Microsprite app (`server/routes/mcp.js`).
+Notes for whoever maintains this repo. This repo is the Microsprite agent plugin: one skill plus an MCP config pointing at `https://microsprite.com/mcp`, with a manifest for each app. The MCP server lives in the main Microsprite app (`server/routes/mcp.js`).
 
 ## Layout
 
@@ -14,7 +14,7 @@ This repo is the Microsprite agent plugin: one skill plus an MCP config pointing
 | `skills/microsprite/SKILL.md` | The workflow: draw, edit, share and delete sprites |
 | `skills/microsprite/agents/openai.yaml` | Skill interface and its MCP dependency |
 | `server.json` | Official MCP Registry entry (`com.microsprite/microsprite`) |
-| `assets/icon.png` | 512×512 listing and composer icon |
+| `assets/` | The 512×512 listing and composer icon |
 
 ## Rules
 
@@ -36,5 +36,5 @@ This repo is the Microsprite agent plugin: one skill plus an MCP config pointing
 ## Package for submission
 
 ```
-git archive --format=zip -o ../microsprite-plugin.zip HEAD -- . ':!.github' ':!.claude-plugin' ':!.mcp.json' ':!AGENTS.md' ':!LICENSE' ':!README.md' ':!.gitignore' ':!server.json' ':!glama.json'
+git archive --format=zip -o ../microsprite-plugin.zip HEAD -- . ':!.github' ':!.claude-plugin' ':!.mcp.json' ':!MAINTAINING.md' ':!LICENSE' ':!README.md' ':!.gitignore' ':!server.json' ':!glama.json'
 ```

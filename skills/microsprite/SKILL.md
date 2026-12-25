@@ -2,7 +2,7 @@
 name: microsprite
 description: When the user wants to draw, animate, edit, save or share pixel art or a sprite, or asks for a game sprite, an animated icon, a GIF or a sprite sheet. Also when they mention Microsprite, "my sprites", their sprite account or profile, or a microsprite.com link.
 metadata:
-  version: 1.2.1
+  version: 1.2.0
 ---
 
 # Microsprite
@@ -44,7 +44,6 @@ The connector draws into and reads from the account that signed in. It can't rea
 - Sprites stay private until the user asks to share or publish. Then `update_sprite` with `public: true`.
 - A public sprite's `url` works for anyone, it appears on the user's profile (microsprite.com/<username>, once they've picked a username), and anyone can open it in the editor and remix their own copy.
 - For a website, give the `embed` link: `https://microsprite.com/embed/<id>?kind=gif&scale=8`. `kind` is `gif` (animated) or `png` (sprite sheet); `scale` is 1, 4, 8 or 16. Size the iframe to the sprite's width and height times the scale.
-- For a game, the editor's Export menu has **Sheet + JSON for games**, which Phaser can load with each tag as an animation, and **Sheet for Godot**, a Godot 4 SpriteFrames file with each tag as an animation.
 
 ## Delete
 

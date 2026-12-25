@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "microsprite",
-  "version": "1.2.1",
+  "version": "1.2.0",
   "description": "Draw, animate and save pixel art sprites from any agent. Open them in the Microsprite editor, export a GIF or sprite sheet, and share a link.",
   "author": {
     "name": "Microsprite",

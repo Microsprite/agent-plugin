@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "microsprite",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "Draw, animate and save pixel art sprites from any agent. Open them in the Microsprite editor, export a GIF or sprite sheet, and share a link.",
   "author": {
     "name": "Microsprite",
@@ -97,7 +97,7 @@
         "demo_recording_url": "https://microsprite.com/video/chatgpt-demo.mp4"
       },
       "publication": {
-        "release_notes": "Draw with a palette you saved in the Microsprite editor: ask for one by name and the sprite uses its colors. For a game, the skill points to the editor's exports for Phaser and Godot, which turn each tag into an animation. Canvas sides can now be 96 pixels as well, for 4:3 sprites such as 128 × 96. Embed links now show the animation as a WebP, much smaller than a GIF."
+        "release_notes": "Draw with a palette you saved in the Microsprite editor: ask for one by name and the sprite uses its colors. For a game, the skill points to the editor's exports for Phaser and Godot, which turn each tag into an animation. Canvas sides can now be 96 pixels as well, for 4:3 sprites such as 128 × 96. Embed links now show the animation as a WebP, much smaller than a GIF. Long animations draw much faster: frames after the first can be sent as only what changes. A sprite that already exists as a file (a GIF, a PNG sprite sheet, or a .microsprite project) can be uploaded with one command instead of typed out pixel by pixel."
       }
     }
   }

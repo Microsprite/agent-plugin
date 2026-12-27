@@ -2,12 +2,12 @@
 name: microsprite
 description: When the user wants to draw, animate, edit, save or share pixel art or a sprite, or asks for a game sprite, an animated icon, a GIF or a sprite sheet. Also when they mention Microsprite, "my sprites", their sprite account or profile, or a microsprite.com link.
 metadata:
-  version: 1.3.0
+  version: 1.3.1
 ---
 
 # Microsprite
 
-Microsprite is a pixel art and sprite animation editor at https://microsprite.com. Sprites are square or rectangular canvases, each side 16, 32, 48 or 64 pixels (128 with a sprite pack), with one or more frames and optional layers. The user's sprites live in their Microsprite account, where they can open them in the editor, keep drawing, and export a GIF or a PNG sprite sheet.
+Microsprite is a pixel art and sprite animation editor at https://microsprite.com. Sprites are square or rectangular canvases, each side 16, 32, 48 or 64 pixels (96 or 128 with a sprite pack), with one or more frames and optional layers. The user's sprites live in their Microsprite account, where they can open them in the editor, keep drawing, and export a GIF or a PNG sprite sheet.
 
 The connector draws into and reads from the account that signed in. It can't reach anyone else's sprites.
 
@@ -27,7 +27,7 @@ The connector draws into and reads from the account that signed in. It can't rea
    - Leave transparent space around the subject so it reads as a sprite, not a filled square.
 3. **Animate with frames.** Pass a list of frames for an animation. Keep what doesn't move identical between frames and change only what moves. 2 to 8 frames at 6 to 12 fps covers most loops (idle, bounce, blink, walk).
    - **Hold a frame** with `durations`: one time in milliseconds per frame, 0 to follow `fps`. `"fps": 8, "durations": [800, 0, 0]` holds the first frame, like an eye open before a blink.
-   - **Parts that change on their own?** Pass `layers` instead of `rows`, bottom layer first, such as a body, then an outfit: `[{"name": "body", "rows": [...]}, {"name": "hat", "rows": [...]}]`. Higher layers cover lower ones, every layer has the same number of frames, and the palette is shared. Up to 8 layers, or 4 when a side is 128.
+   - **Parts that change on their own?** Pass `layers` instead of `rows`, bottom layer first, such as a body, then an outfit: `[{"name": "body", "rows": [...]}, {"name": "hat", "rows": [...]}]`. Higher layers cover lower ones, every layer has the same number of frames, and the palette is shared. Up to 8 layers, or 4 when a side is 96 or 128.
    - **Several animations in one sprite?** Name runs of frames with `tags`, counted from 0 with `to` included: `[{"name": "idle", "from": 0, "to": 3}, {"name": "walk", "from": 4, "to": 9}]`. Game engines read them from the sheet's JSON.
 4. **Give it a short title,** like "gold coin" or "slime bounce". It's shown in their account, on their profile and in link previews.
 5. **`create_sprite`.** New sprites are always private. Give the user the title and the `url` the tool returns, so they can open it in the editor.
@@ -53,7 +53,7 @@ The connector draws into and reads from the account that signed in. It can't rea
 
 ## Limits
 
-A free account holds 20 sprites. Each sprite pack (10 US dollars) adds 1,000 sprites and unlocks canvases with a 128 side. Up to 64 frames per sprite and 8 layers (30 frames and 4 layers when a side is 128), 1 to 24 fps, titles up to 60 characters. If a tool returns a limit, tell the user and point them to Account in the editor; don't work around it.
+A free account holds 20 sprites. Each sprite pack (10 US dollars) adds 1,000 sprites and unlocks canvases with a side of 96 or 128. Up to 64 frames per sprite and 8 layers (30 frames and 4 layers when a side is 96 or 128), 1 to 24 fps, titles up to 60 characters. If a tool returns a limit, tell the user and point them to Account in the editor; don't work around it.
 
 ## Care
 

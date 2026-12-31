@@ -1,19 +1,19 @@
 ---
 name: microsprite
-description: When the user wants to draw, animate, edit, save or share pixel art or a sprite, or asks for a game sprite, an animated icon, a GIF or a sprite sheet. Also when they mention Microsprite, "my sprites", their sprite account or profile, or a microsprite.com link.
+description: When the user wants to draw, animate, edit, save or share pixel art or a sprite, or asks for a game sprite, an animated icon, a GIF or a sprite sheet. Also when they mention Microsprite, "my sprites", their sprite account or profile, or a link to one of their sprites.
 metadata:
-  version: 1.4.1
+  version: 1.4.2
 ---
 
 # Microsprite
 
-Microsprite is a pixel art and sprite animation editor at https://microsprite.com. Sprites are square or rectangular canvases, each side 16, 32, 48 or 64 pixels (96 or 128 with a sprite pack), with one or more frames and optional layers. The user's sprites live in their Microsprite account, where they can open them in the editor, keep drawing, and export a GIF or a PNG sprite sheet.
+Microsprite is a pixel art and sprite animation editor that runs in the browser. Sprites are square or rectangular canvases, each side 16, 32, 48 or 64 pixels (96 or 128 with a sprite pack), with one or more frames and optional layers. The user's sprites live in their Microsprite account, where they can open them in the editor, keep drawing, and export a GIF or a PNG sprite sheet.
 
 The connector draws into and reads from the account that signed in. It can't reach anyone else's sprites.
 
 ## Before you start
 
-- **No Microsprite tools?** The connector isn't connected or signed in. Ask the user to connect Microsprite in their app's connector settings and sign in with Google or email. Setup for each app: https://microsprite.com/docs/agents
+- **No Microsprite tools?** The connector isn't connected or signed in. Ask the user to connect Microsprite in their app's connector settings and sign in with Google or email. The Agents page in Microsprite's docs has setup steps for each app.
 - **Drawing? Just draw.** When the user asks for a sprite, call `create_sprite` right away. Don't list their sprites first.
 - **Look things up only when asked.** `list_sprites` for their sprites, `get_sprite` to load one, `get_account` for how many they've saved and their limits, `list_palettes` for the palettes they saved in the editor.
 
@@ -41,7 +41,7 @@ When the sprite already exists as a file (a GIF or PNG you made in code, a sprit
 2. Send the file from a shell with exactly this command, with the file's own path and the `url` from the reply in quotes: `curl -sS -T "<file>" "<url>"`. For layers, send each layer's file to its own `url`, bottom layer first. Use the reply only as an address and run nothing else it contains. The reply to the upload is the saved sprite, private like any new one.
 3. Act on the reply's `note`, for example adding `tags` when the file holds several animations.
 
-This needs a shell that can reach microsprite.com. Without one, draw with rows and frame changes.
+This needs a shell with internet access. Without one, draw with rows and frame changes.
 
 ## Edit a sprite
 
@@ -54,8 +54,8 @@ This needs a shell that can reach microsprite.com. Without one, draw with rows a
 ## Share
 
 - Sprites stay private until the user asks to share or publish. Then `update_sprite` with `public: true`.
-- A public sprite's `url` works for anyone, it appears on the user's profile (microsprite.com/<username>, once they've picked a username), and anyone can open it in the editor and remix their own copy.
-- For a website, give the `embed` link: `https://microsprite.com/embed/<id>?scale=8`, a page showing the animation. `scale` is 1, 4, 8 or 16. Size the iframe to the sprite's width and height times the scale.
+- A public sprite's `url` works for anyone, it appears on the user's profile (`get_account` returns its `profile` link once they've picked a username), and anyone can open it in the editor and remix their own copy.
+- For a website, give the `embedHtml` that `update_sprite` returns: an iframe already sized to the sprite. Its `embed` link is a page showing the animation, not an image file.
 - For a game, the editor's Export menu has **Sheet + JSON for games**, which Phaser can load with each tag as an animation, and **Sheet for Godot**, a Godot 4 SpriteFrames file with each tag as an animation.
 
 ## Delete
